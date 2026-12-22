@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local database files
+*.db
+*.sqlite3
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# Local editor settings
+.vscode/
