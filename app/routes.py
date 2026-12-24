@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request, current_app
-from app import db
+from app import db, limiter
 from app.models import Enquiry
 from email_validator import validate_email, EmailNotValidError
 from app.email_service import send_enquiry_notification
@@ -20,11 +20,15 @@ def health_check():
 
 
 @main.route("/contact", methods=["POST"])
+@limiter.limit("5 per hour")
 def submit_contact():
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
         return jsonify({"error": "Request body must contain a valid JSON object."}), 400
+
+    if data.get("website"):
+        return jsonify({"error": "Unable to process your submission."}), 400
 
     required_fields = ("name", "email", "service", "message")
 
